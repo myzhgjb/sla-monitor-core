@@ -1,0 +1,30 @@
+server:
+  port: 8080
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+
+spring:
+  application:
+    name: sla-monitor
+  jackson:
+    default-property-inclusion: non_null
+    serialization:
+      write-dates-as-timestamps: false
+
+# SLA 监控与催办：扫描间隔用秒配置，指标阈值按客户等级在 SlaPolicy 中定义
+agent:
+  data-dir: ./data
+  # 单次批量扫描最多处理条数（模拟长任务分片）
+  scan-batch-size: 50
+  # 延期审批超时提醒阈值（分钟）
+  approval-escalate-minutes: 30
+  # 即将违约预警线（剩余占比）
+  risk-threshold: 0.3
+  alert-threshold: 0.1
+
+logging:
+  level:
+    root: INFO
+    com.myzhgjb.slamonitor: INFO

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>SLA 监控与催办 · 长任务 Agent 工作台</title>
+    <link rel="stylesheet" href="/style.css"/>
+</head>
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <div class="logo">SLA</div>
+        <div class="brand-text">
+            <h1>SLA 监控与催办工作台</h1>
+            <p>批量长任务 · 分级阈值 / 三级催办 / 违约归档 / 预测违约</p>
+        </div>
+    </div>
+    <div class="top-actions">
+        <span class="pill" id="batchBadge">待扫描 --</span>
+        <span class="pill pill-ok" id="cpBadge">检查点 --</span>
+        <button class="btn primary" id="btnScan">批量扫描</button>
+        <button class="btn ghost" id="btnCrash">模拟批处理崩溃</button>
+        <button class="btn ghost" id="btnDemo">生成演示数据</button>
+        <button class="btn ghost" id="btnReset">重置</button>
+    </div>
+</header>
+
+<main>
+    <section class="kpis" id="kpis"></section>
+
+    <section class="grid-3">
+        <div class="panel">
+            <div class="panel-head"><h2>整体达标率</h2><span class="hint">达标 / (达标+违约)</span></div>
+            <div class="pad ring-wrap">
+                <div class="ring" id="ring">
+                    <div class="ring-inner">
+                        <div class="ring-value" id="ringValue">--</div>
+                        <div class="ring-label">SLA 达标率</div>
+                    </div>
+                </div>
+                <div class="tier-bars" id="tierBars"></div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-head"><h2>近 7 天达标率趋势</h2><span class="hint">累计口径</span></div>
+            <div class="pad" id="trendBox"></div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-head"><h2>即将违约</h2><span class="hint">按剩余时间升序</span></div>
+            <div class="pad" id="upcoming"></div>
+        </div>
+    </section>
+
+    <section class="grid-main">
+        <div class="panel">
+            <div class="panel-head"><h2>监控明细</h2><span class="hint">达标 / 延期审批 / 违约归档</span></div>
+            <div class="table-wrap" id="itemTable"></div>
+        </div>
+        <div class="side">
+            <div class="panel">
+                <div class="panel-head"><h2>延期审批（人工门禁）</h2></div>
+                <div id="approvalBox"></div>
+            </div>
+            <div class="panel">
+                <div class="panel-head"><h2>催办记录</h2><span class="hint">同一项同级别只发一次</span></div>
+                <div class="pad nudge-box" id="nudgeBox"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="panel">
+        <div class="panel-head"><h2>SLA 政策矩阵（分钟）</h2><span class="hint">不同客户等级阈值不同</span></div>
+        <div class="pad" id="policyBox"></div>
+    </section>
+</main>
+
+<div class="drawer-mask" id="drawerMask"></div>
+<aside class="drawer" id="drawer">
+    <div class="drawer-head">
+        <h2>监控项详情</h2>
+        <button class="btn small" id="drawerClose">关闭</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+</aside>
+
+<div class="toast" id="toast"></div>
+<script src="/app.js"></script>
+</body>
+</html>
